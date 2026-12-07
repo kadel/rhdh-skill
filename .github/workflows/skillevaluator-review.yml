@@ -165,7 +165,7 @@ jobs:
               }
               if (!r || r.overall_passed === undefined) continue;
               cliVersion = r.version || cliVersion;
-              const root = path.relative(process.cwd(), r.target_path || '.').split(path.sep).join('/');
+              const root = (r.target_path || '').match(/(?:^|\/)(skills\/[^/]+\/[^/]+)\/?$/)?.[1] ?? path.relative(process.cwd(), r.target_path || '.').split(path.sep).join('/');
               for (const g of r.finding_groups || []) {
                 const severity = String(g.severity || 'info').toUpperCase();
                 const skillName = root.split('/').pop();
